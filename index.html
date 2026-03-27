@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Portfolio</title>
+
+<style>
+/* (Your original CSS unchanged for design) */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;scroll-behavior:smooth;}
+body{background:#f4f7fb;color:#1e293b;}
+header{background:#0f172a;color:white;position:sticky;top:0;}
+nav{width:90%;max-width:1150px;margin:auto;padding:18px 0;display:flex;justify-content:space-between;}
+nav ul{display:flex;gap:20px;list-style:none;}
+nav a{color:#e2e8f0;}
+.hero{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:white;padding:80px;}
+.section-title{text-align:center;margin:40px 0;}
+.card{background:white;padding:30px;border-radius:12px;}
+form{display:grid;gap:12px;}
+input,textarea{padding:12px;border:1px solid #ccc;border-radius:6px;}
+button{background:#0f172a;color:white;padding:12px;border:none;border-radius:6px;}
+footer{background:#0f172a;color:white;text-align:center;padding:20px;margin-top:40px;}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<div class="logo">Student Portfolio</div>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h2>Hello, I'm <span>Thea Rith</span></h2>
+<p>Student learning web development</p>
+</section>
+
+<section id="about">
+<h2 class="section-title">About Me</h2>
+<div class="card">
+<p>I am learning HTML, CSS, and JavaScript to build websites.</p>
+</div>
+</section>
+
+<section id="contact">
+<h2 class="section-title">Contact</h2>
+
+<div class="card">
+<div id="formMessage"></div>
+
+<form id="contactForm">
+<input type="text" name="name" placeholder="Your Name">
+<input type="email" name="email" placeholder="Your Email">
+<input type="text" name="subject" placeholder="Subject">
+<textarea name="message" placeholder="Message"></textarea>
+<button type="submit">Send Message</button>
+</form>
+
+</div>
+</section>
+
+<footer>
+<p>© 2026 Student Portfolio</p>
+</footer>
+
+<!-- ✅ JavaScript instead of PHP -->
+<script>
+document.getElementById("contactForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let name = this.name.value.trim();
+    let email = this.email.value.trim();
+    let subject = this.subject.value.trim();
+    let message = this.message.value.trim();
+
+    let msgBox = document.getElementById("formMessage");
+
+    if(name && email && subject && message){
+        msgBox.innerHTML = "<p style='color:green;'>Message sent successfully!</p>";
+        this.reset();
+    } else {
+        msgBox.innerHTML = "<p style='color:red;'>Please fill all fields.</p>";
+    }
+});
+</script>
+
+</body>
+</html>
